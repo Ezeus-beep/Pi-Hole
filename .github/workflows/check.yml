@@ -1,0 +1,25 @@
+name: Software checks
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate Python
+        run: python3 -m compileall -q manager.py dashboard.py reset_button.py tests
+      - name: Unit tests
+        run: python3 -m unittest discover -s tests -v
+      - name: Validate shell scripts
+        run: |
+          for script in install.sh tools/*.sh; do bash -n "$script"; done
+  pihole-dns-lab:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Isolated real Pi-hole DNS integration
+        run: bash integration/run.sh
