@@ -1,0 +1,15 @@
+[Unit]
+Description=Pi-hole Home optional read-only dashboard
+After=NetworkManager.service pihole-FTL.service
+[Service]
+DynamicUser=yes
+ExecStart=/usr/bin/python3 /opt/pihole-home/dashboard.py
+Restart=on-failure
+RestartSec=5
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+UMask=0077
+[Install]
+WantedBy=multi-user.target

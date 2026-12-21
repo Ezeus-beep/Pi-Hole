@@ -29,3 +29,14 @@ bash -n install.sh tools/make-qr.sh
 These tests are software checks only. Hardware checks must be performed on the Pi. See [recipient instructions](docs/USER-MANUAL.md).
 
 Never commit real household Wi-Fi credentials, Pi-hole passwords, SSH keys, logs or generated per-device QR labels. Do not expose DNS, setup or admin ports to the internet.
+
+## Development candidate (v0.4)
+
+This branch has unverified hardware changes. Optional read-only [dashboard](docs/DASHBOARD.md), [physical setup button](docs/BUTTON.md), and [security/maintenance](docs/SECURITY.md) guidance are provided separately. Do not automatically install them or enable network-wide DNS. The provisioning manager preserves existing QR credentials if the same password is supplied locally. It improves handling of disconnected setup browsers and refreshes scan results after idle recovery attempts. New features must pass the physical test gates before promotion.
+
+### Automated labs
+
+See [repeatable test labs](docs/LAB.md) for local checks, a disposable
+real-Pi-hole Docker DNS integration test, and a safe full network-loss test
+using a separate microSD card and Windows hotspot. The GitHub Actions
+workflow runs software checks and the Docker test when a runner is available.
